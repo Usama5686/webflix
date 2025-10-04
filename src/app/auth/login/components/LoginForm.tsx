@@ -33,7 +33,7 @@ export default function LoginForm() {
       {/* Background */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/WebFlix-background.jpg"
+          src="/webflix-background.jpg"
           alt="WebFlix hero"
           fill
           priority

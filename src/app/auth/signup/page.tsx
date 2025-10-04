@@ -31,7 +31,7 @@ export default async function SignupPage() {
           <PosterRow title="Trending Now" movies={trending.results} />
         </div>
         {/* More Reasons to Join */}
-        <div className="-mt-30 sm:-mt-10 md:-mt-2 lg:-mt-0 lg:mt-10">
+        <div className="-mt-30 sm:-mt-10 md:-mt-2 lg:mt-10">
           <h2 className="WebFlix-heading">More Reasons to Join</h2>
           <div className="mb-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {reasonsObject.map((reason) => (
@@ -83,7 +83,7 @@ export function HeroMain() {
       </div>
 
       <Image
-        src="/WebFlix-background.jpg"
+        src="/webflix-background.jpg"
         alt="WebFlix hero"
         fill
         priority
