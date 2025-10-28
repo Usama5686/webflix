@@ -8,7 +8,6 @@ type Props = {
 };
 
 export default function PosterRow({ title, movies }: Props) {
-  console.log(movies[0]);
   return (
     <div className="">
       <h2 className="WebFlix-heading">{title}</h2>

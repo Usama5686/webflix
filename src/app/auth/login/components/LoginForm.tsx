@@ -17,17 +17,18 @@ export default function LoginForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMsg("");
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) setErrorMsg(error.message);
-    else router.push("/");
+    loginWithGoogle();
   };
 
+  const loginWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+    if (error) console.error("Login error:", error.message);
+  };
   return (
     <div className="relative flex h-screen items-center justify-center px-5">
       {/* Background */}
@@ -92,8 +93,11 @@ export default function LoginForm() {
         {/* Extra Actions */}
         <div className="mt-6 text-center text-gray-400">
           <p>OR</p>
-          <button className="mt-4 w-full rounded-sm bg-[#2e2e2e] py-3 font-medium text-white transition duration-200 hover:bg-[#212121]">
-            Use a Sign-In Code
+          <button
+            onClick={loginWithGoogle}
+            className="mt-4 w-full rounded-sm bg-[#2e2e2e] py-3 font-medium text-white transition duration-200 hover:bg-[#212121]"
+          >
+            Sign-In With Google
           </button>
         </div>
 

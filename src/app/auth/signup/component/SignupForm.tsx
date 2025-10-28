@@ -1,39 +1,50 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useDispatch } from "react-redux";
-import { showToast } from "@/app/store/slices/toastSlice";
-import { signupAction } from "../actions/actions";
-import { redirect } from "next/navigation";
+import { useState } from "react";
+import { createClient } from "../../../../../utils/supabase/client";
 
 export default function SignupForm({ top }: { top: boolean }) {
-  const dispatch = useDispatch();
+  const supabase = createClient();
+
   const [email, setEmail] = useState("");
-  const [pending, startTransition] = useTransition();
 
-  async function handleSubmit(formData: FormData) {
-    startTransition(async () => {
-      const result = await signupAction(formData);
+  // async function handleSubmit(formData: FormData) {
+  //   startTransition(async () => {
+  //     const result = await signupAction(formData);
 
-      if (result?.error) {
-        dispatch(showToast({ message: result.error, type: "error" }));
-      } else if (result?.success) {
-        dispatch(showToast({ message: result.success, type: "success" }));
-        redirect("/auth/login");
-      }
+  //     if (result?.error) {
+  //       dispatch(showToast({ message: result.error, type: "error" }));
+  //     } else if (result?.success) {
+  //       dispatch(showToast({ message: result.success, type: "success" }));
+  //       redirect("/auth/login");
+  //     }
+  //   });
+  // }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    loginWithGoogle();
+  };
+  const loginWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
     });
-  }
+    if (error) console.error("Login error:", error.message);
+  };
 
   return (
     <div>
-      <form action={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <div
           className={`flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 ${!top && "lg:mx-auto lg:w-[70%]"} `}
         >
           <input
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            required
+            // required
             type="email"
             name="email"
             placeholder="Email address"
@@ -42,10 +53,9 @@ export default function SignupForm({ top }: { top: boolean }) {
           <div className={`${top && "flex justify-center"}`}>
             <button
               type="submit"
-              disabled={pending}
               className="flex h-full items-center justify-center gap-2 rounded-sm bg-red-600 px-6 py-3 text-lg font-semibold text-white transition hover:bg-red-700 disabled:opacity-50 lg:text-2xl"
             >
-              {pending ? "Signing up..." : "Get Started"}
+              Get Started
               <svg
                 viewBox="0 0 24 24"
                 width="24"
@@ -65,7 +75,7 @@ export default function SignupForm({ top }: { top: boolean }) {
             </button>
           </div>
         </div>
-        {email && (
+        {/* {email && (
           <div className={`start my-2 flex ${!top && "lg:mx-auto lg:w-[70%]"}`}>
             <input
               required
@@ -75,7 +85,7 @@ export default function SignupForm({ top }: { top: boolean }) {
               className="flex-grow rounded-sm rounded-l-md border border-gray-500 bg-black/30 p-4 text-white placeholder:text-white focus:outline-white"
             />
           </div>
-        )}
+        )} */}
       </form>
     </div>
   );
